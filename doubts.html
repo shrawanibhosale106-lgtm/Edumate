@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduMate - Ask Doubt</title>
+
+<style>
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #1e293b;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* HEADINGS */
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+/* BOX DESIGN */
+
+.box {
+    background-color: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* LABELS */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+/* INPUT FIELDS */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79,70,229,0.1);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 5px;
+    margin-right: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 44px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* BACK BUTTON */
+
+.back {
+    background-color: #1e293b;
+    color: white;
+}
+
+/* SUBMIT BUTTON */
+
+.submit {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* DOUBT CARD */
+
+.doubt {
+    background-color: #f8fafc;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #4f46e5;
+    overflow-wrap: anywhere;
+}
+
+.doubt h3 {
+    margin-top: 0;
+    color: #3730a3;
+    font-size: 18px;
+}
+
+.doubt p {
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* STATUS */
+
+.pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.answered {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* TEACHER ANSWER */
+
+.teacher-answer {
+    background-color: #ecfdf5;
+    border-left: 4px solid #16a34a;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 20px 5px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+        line-height: 1.4;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .box {
+        padding: 16px;
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+        margin-right: 0;
+        margin-top: 10px;
+    }
+
+    .doubt {
+        padding: 14px;
+    }
+
+    .doubt h3 {
+        font-size: 17px;
+    }
+
+    .doubt p {
+        font-size: 14px;
+    }
+
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media screen and (max-width: 360px) {
+
+    body {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .box {
+        padding: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💬 EduMate Doubts</h1>
+
+    <!-- BACK BUTTON -->
+
+    <button class="back" onclick="goBack()">
+        ← Back to Student Dashboard
+    </button>
+
+    <!-- ASK DOUBT -->
+
+    <div class="box">
+
+        <h2>📝 Ask Your Doubt</h2>
+
+        <label>Select Subject</label>
+
+        <select id="subject">
+
+            <option value="">-- Select Subject --</option>
+
+            <option value="DBMS">DBMS</option>
+
+            <option value="DLD">DLD</option>
+
+            <option value="C++">C++</option>
+
+            <option value="JavaScript">JavaScript</option>
+
+            <option value="Computer Networks">Computer Networks</option>
+
+        </select>
+
+        <label>Enter Topic</label>
+
+        <input
+            type="text"
+            id="topic"
+            placeholder="Example: Primary Key"
+        >
+
+        <label>Enter Your Doubt</label>
+
+        <textarea
+            id="doubt"
+            placeholder="Write your question here..."
+        ></textarea>
+
+        <button class="submit" onclick="submitDoubt()">
+            📤 Submit Doubt
+        </button>
+
+    </div>
+
+    <!-- MY DOUBTS -->
+
+    <div class="box">
+
+        <h2>📚 My Doubts</h2>
+
+        <div id="myDoubts"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* CHECK LOGIN */
+
+let currentUser =
+    JSON.parse(localStorage.getItem("currentUser"));
+
+if (!currentUser) {
+
+    window.location.href = "index.html";
+
+}
+
+/* SUBMIT DOUBT */
+
+function submitDoubt() {
+
+    let subject =
+        document.getElementById("subject").value;
+
+    let topic =
+        document.getElementById("topic").value.trim();
+
+    let doubt =
+        document.getElementById("doubt").value.trim();
+
+    if (!subject || !topic || !doubt) {
+
+        alert("Please fill all fields.");
+        return;
+
+    }
+
+    let doubts =
+        JSON.parse(localStorage.getItem("doubts")) || [];
+
+    let newDoubt = {
+
+        studentName: currentUser.name,
+        studentEmail: currentUser.email,
+        subject: subject,
+        topic: topic,
+        doubt: doubt,
+        answer: "",
+        status: "Pending"
+
+    };
+
+    doubts.push(newDoubt);
+
+    localStorage.setItem(
+        "doubts",
+        JSON.stringify(doubts)
+    );
+
+    alert("Doubt submitted successfully! ✅");
+
+    document.getElementById("subject").value = "";
+    document.getElementById("topic").value = "";
+    document.getElementById("doubt").value = "";
+
+    loadMyDoubts();
+
+}
+
+/* LOAD MY DOUBTS */
+
+function loadMyDoubts() {
+
+    let doubts =
+        JSON.parse(localStorage.getItem("doubts")) || [];
+
+    let list =
+        document.getElementById("myDoubts");
+
+    list.innerHTML = "";
+
+    let myDoubts = [];
+
+    for (let i = 0; i < doubts.length; i++) {
+
+        if (
+            doubts[i].studentEmail === currentUser.email
+        ) {
+
+            myDoubts.push(doubts[i]);
+
+        }
+
+    }
+
+    if (myDoubts.length === 0) {
+
+        list.innerHTML =
+            '<p class="empty">💬 You have not submitted any doubts yet.</p>';
+
+        return;
+
+    }
+
+    for (let i = 0; i < myDoubts.length; i++) {
+
+        let doubt = myDoubts[i];
+
+        let div = document.createElement("div");
+
+        div.className = "doubt";
+
+        let heading = document.createElement("h3");
+        heading.textContent = "📌 " + doubt.topic;
+
+        let subject = document.createElement("p");
+        subject.textContent = "Subject: " + doubt.subject;
+
+        let question = document.createElement("p");
+        question.textContent = "Your Doubt: " + doubt.doubt;
+
+        let status = document.createElement("p");
+
+        status.className =
+            doubt.status === "Answered"
+            ? "answered"
+            : "pending";
+
+        status.textContent =
+            "Status: " + doubt.status;
+
+        div.appendChild(heading);
+        div.appendChild(subject);
+        div.appendChild(question);
+        div.appendChild(status);
+
+        /* SHOW TEACHER ANSWER */
+
+        if (
+            doubt.status === "Answered" &&
+            doubt.answer
+        ) {
+
+            let answerBox =
+                document.createElement("div");
+
+            answerBox.className = "teacher-answer";
+
+            let answerHeading =
+                document.createElement("strong");
+
+            answerHeading.textContent =
+                "👩‍🏫 Teacher Answer:";
+
+            let answerText =
+                document.createElement("p");
+
+            answerText.textContent = doubt.answer;
+
+            answerBox.appendChild(answerHeading);
+            answerBox.appendChild(answerText);
+
+            div.appendChild(answerBox);
+
+        }
+
+        list.appendChild(div);
+
+    }
+
+}
+
+/* BACK TO DASHBOARD */
+
+function goBack() {
+
+    window.location.href = "student.html";
+
+}
+
+/* LOAD DOUBTS WHEN PAGE OPENS */
+
+if (currentUser) {
+    loadMyDoubts();
+}
+
+</script>
+
+</body>
+
+</html>
