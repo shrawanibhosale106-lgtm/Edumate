@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduMate - Assignments</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+.header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    padding: 22px 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.back-btn {
+    margin: 20px 30px 5px;
+}
+
+.back-btn button {
+    border: none;
+    background: white;
+    color: #4f46e5;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.back-btn button:hover {
+    background: #eef2ff;
+}
+
+.container {
+    padding: 25px 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.summary-card .icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    color: #4f46e5;
+}
+
+.summary-card p {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-size: 22px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.assignments {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.assignment-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid #4f46e5;
+}
+
+.assignment-card h3 {
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.subject {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.assignment-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.details p {
+    margin-bottom: 6px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.submitted {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.overdue {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.submit-btn {
+    margin-top: 15px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background: #4338ca;
+}
+
+.no-assignment {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 14px;
+    color: #777;
+    display: none;
+    grid-column: 1 / -1;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 14px;
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.loading-message {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+@media (max-width: 800px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .assignments {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .header {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .back-btn {
+        margin-left: 15px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h2 {
+        font-size: 21px;
+    }
+
+    .assignment-card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>📝 Assignments</h1>
+    <p>Complete your assignments and keep track of your academic work.</p>
+</div>
+
+<div class="back-btn">
+    <button onclick="goBack()">← Back to Dashboard</button>
+</div>
+
+<div class="container">
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <div class="icon">📚</div>
+            <h2 id="totalAssignments">0</h2>
+            <p>Total Assignments</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon">⏳</div>
+            <h2 id="pendingAssignments">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon">✅</div>
+            <h2 id="submittedAssignments">0</h2>
+            <p>Submitted</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon">⚠️</div>
+            <h2 id="overdueAssignments">0</h2>
+            <p>Overdue</p>
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h2>📋 My Assignments</h2>
+        <p>View assignments created by your teachers.</p>
+    </div>
+
+    <div id="loadingMessage" class="message loading-message">
+        Loading your assignments...
+    </div>
+
+    <div id="errorMessage" class="message error-message"></div>
+
+    <div class="assignments" id="assignmentList">
+
+        <div class="no-assignment" id="noAssignment">
+            <h3>No assignments available yet.</h3>
+            <p>Your teacher's assignments will appear here.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* BACK TO STUDENT DASHBOARD */
+
+function goBack() {
+    window.location.href = "student(4).html";
+}
+
+
+/* GLOBAL DATA */
+
+let assignments = [];
+let mySubmissions = [];
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+
+/* FORMAT DATE */
+
+function formatDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
+
+    if (isNaN(date.getTime())) {
+        return escapeHTML(dateString);
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+
+/* VERIFY STUDENT SESSION */
+
+async function verifyStudentSession() {
+
+    try {
+
+        const response = await fetch("check_session.php", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (
+            !response.ok ||
+            !data.success ||
+            !data.user ||
+            data.user.role !== "Student"
+        ) {
+            alert("Please login with your student account.");
+            window.location.replace("index.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Session verification error:", error);
+
+        showError("Unable to verify your login. Please login again.");
+
+        return false;
+    }
+}
+
+
+/* LOAD ASSIGNMENTS FROM MYSQL */
+
+async function loadAssignments() {
+
+    const loading = document.getElementById("loadingMessage");
+
+    loading.style.display = "block";
+    document.getElementById("errorMessage").style.display = "none";
+
+    try {
+
+        const response = await fetch("get_assignments.php", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load assignments.");
+        }
+
+        assignments = data.assignments || [];
+
+        displayAssignments();
+        updateSummary();
+
+    } catch (error) {
+
+        console.error("Assignment loading error:", error);
+
+        showError(error.message || "Unable to load assignments.");
+
+    } finally {
+
+        loading.style.display = "none";
+    }
+}
+
+
+/* LOAD CURRENT STUDENT'S SUBMISSIONS */
+
+async function loadMySubmissions() {
+
+    try {
+
+        const response = await fetch("get_my_submissions.php", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load submission records.");
+        }
+
+        mySubmissions = data.submissions || [];
+
+    } catch (error) {
+
+        console.error("Submission records loading error:", error);
+        mySubmissions = [];
+
+        // Keep assignments usable even if submission tracking is temporarily unavailable.
+        showError("Assignments loaded, but submission records could not be loaded. Please refresh the page.");
+
+    }
+}
+
+
+function getSubmissionForAssignment(assignmentId) {
+    return mySubmissions.find(function(submission) {
+        return Number(submission.assignment_id) === Number(assignmentId);
+    }) || null;
+}
+
+
+/* DISPLAY ASSIGNMENTS */
+
+function displayAssignments() {
+
+    const list = document.getElementById("assignmentList");
+
+    list.innerHTML = "";
+
+    if (assignments.length === 0) {
+
+        list.innerHTML = `
+            <div class="no-assignment" style="display:block;">
+                <h3>No assignments available yet.</h3>
+                <p>Your teacher's assignments will appear here.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    assignments.forEach(function(assignment) {
+
+        const dueDate = new Date(assignment.due_date + "T00:00:00");
+        const submission = getSubmissionForAssignment(assignment.id);
+
+        const isSubmitted = Boolean(submission);
+        const isOverdue = !isSubmitted &&
+            !isNaN(dueDate.getTime()) && dueDate < today;
+
+        let status = "Pending";
+        let statusClass = "pending";
+
+        if (isSubmitted) {
+            status = submission.status || "Submitted";
+            statusClass = "submitted";
+        } else if (isOverdue) {
+            status = "Overdue";
+            statusClass = "overdue";
+        }
+
+        let submissionDetails = "";
+
+        if (isSubmitted) {
+
+            submissionDetails = `
+                <p>📎 <b>Submitted File:</b>
+                    ${escapeHTML(submission.original_file_name || "Uploaded file")}
+                </p>
+                <p>🕒 <b>Submitted On:</b>
+                    ${submission.submitted_at
+                        ? escapeHTML(new Date(submission.submitted_at.replace(" ", "T")).toLocaleString("en-IN"))
+                        : "Date unavailable"}
+                </p>
+            `;
+
+            if (submission.marks !== null && submission.marks !== undefined && submission.marks !== "") {
+                submissionDetails += `
+                    <p>🏅 <b>Marks:</b> ${escapeHTML(submission.marks)}</p>
+                `;
+            }
+
+            if (submission.feedback) {
+                submissionDetails += `
+                    <p>💬 <b>Teacher Feedback:</b> ${escapeHTML(submission.feedback)}</p>
+                `;
+            }
+        }
+
+        const card = document.createElement("div");
+        card.className = "assignment-card";
+
+        card.innerHTML = `
+            <span class="subject">
+                ${escapeHTML(assignment.subject)}
+            </span>
+
+            <h3>${escapeHTML(assignment.title)}</h3>
+
+            <p>${escapeHTML(assignment.description)}</p>
+
+            <div class="details">
+
+                <p>
+                    📅 <b>Due Date:</b>
+                    ${formatDate(assignment.due_date)}
+                </p>
+
+                <p>
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+                </p>
+
+                ${submissionDetails}
+
+            </div>
+
+            <button class="submit-btn" type="button">
+                ${isSubmitted ? "Replace Submission" : "Submit Assignment"}
+            </button>
+        `;
+
+        card.querySelector(".submit-btn").addEventListener("click", function() {
+            submitAssignment(assignment.id);
+        });
+
+        list.appendChild(card);
+
+    });
+}
+
+/* UPDATE SUMMARY COUNTS */
+
+function updateSummary() {
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let pending = 0;
+    let overdue = 0;
+    let submitted = 0;
+
+    assignments.forEach(function(assignment) {
+
+        const submission = getSubmissionForAssignment(assignment.id);
+
+        if (submission) {
+            submitted++;
+            return;
+        }
+
+        const dueDate = new Date(assignment.due_date + "T00:00:00");
+
+        if (!isNaN(dueDate.getTime()) && dueDate < today) {
+            overdue++;
+        } else {
+            pending++;
+        }
+
+    });
+
+    document.getElementById("totalAssignments").textContent =
+        assignments.length;
+
+    document.getElementById("pendingAssignments").textContent =
+        pending;
+
+    document.getElementById("submittedAssignments").textContent =
+        submitted;
+
+    document.getElementById("overdueAssignments").textContent =
+        overdue;
+}
+
+/* SHOW ERROR */
+
+function showError(message) {
+
+    const errorBox = document.getElementById("errorMessage");
+
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
+
+
+/* SUBMISSION PLACEHOLDER */
+
+async function submitAssignment(assignmentId) {
+
+    // Create a file picker
+    const fileInput = document.createElement("input");
+
+    fileInput.type = "file";
+    fileInput.accept = ".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt";
+
+    fileInput.onchange = async function () {
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        // Check file size (10 MB maximum)
+        if (file.size > 10 * 1024 * 1024) {
+            alert("File size must be below 10 MB.");
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append("assignment_id", assignmentId);
+        formData.append("assignment_file", file);
+
+        try {
+
+            const response = await fetch("submit_assignment.php", {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+
+                alert("Success! " + data.message);
+
+                // Refresh assignments and submission status
+                await loadMySubmissions();
+                displayAssignments();
+                updateSummary();
+
+            } else {
+
+                alert(data.message || "Submission failed.");
+
+            }
+
+        } catch (error) {
+
+            console.error("Submission error:", error);
+
+            alert("Unable to submit assignment. Please try again.");
+
+        }
+    };
+
+    // Open file selection window
+    fileInput.click();
+}
+
+
+/* PAGE INITIALIZATION */
+
+async function initializePage() {
+
+    const isStudent = await verifyStudentSession();
+
+    if (isStudent) {
+        await loadAssignments();
+        await loadMySubmissions();
+        displayAssignments();
+        updateSummary();
+    }
+
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>
